@@ -4,7 +4,8 @@ name: Build English Quest APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -25,18 +26,25 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract and build APK
+      - name: Extract source ZIP
         run: |
+          ls -lh
           unzip -q EnglishQuest_Android_Tayyor_Loyiha.zip
+          ls -la EnglishQuest_Android
+
+      - name: Build APK
+        run: |
           cd EnglishQuest_Android
           gradle :app:assembleDebug --no-daemon
 
           APK="app/build/outputs/apk/debug/app-debug.apk"
 
+          test -s "$APK"
+
           echo "APK hajmi:"
           ls -lh "$APK"
 
-          echo "APK ichidagi fayllar:"
+          echo "APK tarkibi:"
           unzip -l "$APK"
 
           unzip -l "$APK" | grep -q 'classes.dex'
@@ -50,3 +58,5 @@ jobs:
         with:
           name: English-Quest-APK
           path: EnglishQuest_Android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          compression-level: 0
