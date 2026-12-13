@@ -27,10 +27,23 @@ jobs:
 
       - name: Extract and build APK
         run: |
-          unzip -q EnglishQuest_Android_Tuzatilgan.zip
+          unzip -q EnglishQuest_Android_Tayyor_Loyiha.zip
           cd EnglishQuest_Android
           gradle :app:assembleDebug --no-daemon
-          ls -lh app/build/outputs/apk/debug/app-debug.apk
+
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+
+          echo "APK hajmi:"
+          ls -lh "$APK"
+
+          echo "APK ichidagi fayllar:"
+          unzip -l "$APK"
+
+          unzip -l "$APK" | grep -q 'classes.dex'
+          unzip -l "$APK" | grep -q 'AndroidManifest.xml'
+          unzip -l "$APK" | grep -q 'assets/index.html'
+
+          echo "APK TEKSHIRUVDAN O'TDI"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
