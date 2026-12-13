@@ -1,4 +1,3 @@
-
 name: Build English Quest APK
 
 on:
@@ -21,9 +20,9 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
+      - name: Build APK
         run: |
-          unzip -q EnglishQuest_Telefon_Orqali_APK.zip
+          unzip -q EnglishQuest_Android_RealProject.zip
           cd EnglishQuest_Android
           gradle :app:assembleDebug --no-daemon
 
